@@ -1,0 +1,49 @@
+.legends_certificate{}
+.legends_certificate_btn{}
+
+<script>
+
+jQuery(document).ready(function ($) {
+
+    let selectedSlide = 0;
+
+    const buttons = document.querySelectorAll('.legends_certificate_btn');
+
+    buttons.forEach((button, index) => {
+
+        button.addEventListener('click', function (e) {
+
+            e.preventDefault();
+
+            selectedSlide = index;
+
+            elementorProFrontend.modules.popup.showPopup({
+                id: 1873
+            });
+
+        });
+
+    });
+
+    // When popup opens
+    $(document).on('elementor/popup/show', function (event, popupId) {
+
+        if (popupId !== 1873) return;
+
+        setTimeout(function () {
+
+            const swiper = document.querySelector(
+                '#elementor-popup-modal-1873 .elementor-image-carousel-wrapper'
+            )?.swiper;
+
+            if (swiper) {
+                swiper.slideTo(selectedSlide, 0);
+            }
+
+        }, 100);
+
+    });
+
+});
+
+</script>
