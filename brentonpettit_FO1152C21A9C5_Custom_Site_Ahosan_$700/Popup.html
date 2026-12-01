@@ -25,22 +25,45 @@ jQuery(document).ready(function ($) {
 
     });
 
-    // When popup opens
+    // Elementor popup opened
     $(document).on('elementor/popup/show', function (event, popupId) {
 
         if (popupId !== 1873) return;
 
-        setTimeout(function () {
+        const popup = document.querySelector(
+            '#elementor-popup-modal-1873'
+        );
 
-            const swiper = document.querySelector(
-                '#elementor-popup-modal-1873 .elementor-image-carousel-wrapper'
-            )?.swiper;
+        if (!popup) return;
 
-            if (swiper) {
-                swiper.slideTo(selectedSlide, 0);
-            }
+        const slider = popup.querySelector(
+            '.elementor-image-carousel-wrapper'
+        );
 
-        }, 100);
+        if (!slider) return;
+
+        // Hide slider until correct slide is selected
+        slider.style.visibility = 'hidden';
+
+        const setSlide = () => {
+
+            const swiper = slider.swiper;
+
+            if (!swiper || !swiper.initialized) return;
+
+            swiper.update();
+            swiper.slideTo(selectedSlide, 0);
+
+            requestAnimationFrame(() => {
+                slider.style.visibility = 'visible';
+            });
+
+        };
+
+        // Wait for Elementor / Swiper initialization
+        requestAnimationFrame(setSlide);
+
+        setTimeout(setSlide, 100);
 
     });
 
