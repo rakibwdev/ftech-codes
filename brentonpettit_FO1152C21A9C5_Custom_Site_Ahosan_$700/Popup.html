@@ -1,37 +1,62 @@
-.legends_certificate{}
-.legends_certificate_btn{}
+<style>
+    .legends_certificate{}
+
+    .legends_certificate_btn, .legends_tribute_btn{
+        cursor: pointer;
+    }
+</style>
 
 <script>
 
+
 jQuery(document).ready(function ($) {
 
+    // Popup configuration
+    const popupConfig = [
+        {
+            buttonClass: '.legends_certificate_btn',
+            popupId: 1873
+        },
+        {
+            buttonClass: '.legends_tribute_btn',
+            popupId: 1952
+        }
+    ];
+
     let selectedSlide = 0;
+    let activePopupId = 0;
 
-    const buttons = document.querySelectorAll('.legends_certificate_btn');
+    // Handle buttons for both popups
+    popupConfig.forEach(config => {
 
-    buttons.forEach((button, index) => {
+        const buttons = document.querySelectorAll(config.buttonClass);
 
-        button.addEventListener('click', function (e) {
+        buttons.forEach((button, index) => {
 
-            e.preventDefault();
+            button.addEventListener('click', function (e) {
 
-            selectedSlide = index;
+                e.preventDefault();
 
-            elementorProFrontend.modules.popup.showPopup({
-                id: 1873
+                selectedSlide = index;
+                activePopupId = config.popupId;
+
+                elementorProFrontend.modules.popup.showPopup({
+                    id: activePopupId
+                });
+
             });
 
         });
 
     });
 
-    // Elementor popup opened
+    // Handle popup opening
     $(document).on('elementor/popup/show', function (event, popupId) {
 
-        if (popupId !== 1873) return;
+        if (popupId !== activePopupId) return;
 
         const popup = document.querySelector(
-            '#elementor-popup-modal-1873'
+            '#elementor-popup-modal-' + popupId
         );
 
         if (!popup) return;
@@ -42,7 +67,6 @@ jQuery(document).ready(function ($) {
 
         if (!slider) return;
 
-        // Hide slider until correct slide is selected
         slider.style.visibility = 'hidden';
 
         const setSlide = () => {
@@ -60,9 +84,7 @@ jQuery(document).ready(function ($) {
 
         };
 
-        // Wait for Elementor / Swiper initialization
         requestAnimationFrame(setSlide);
-
         setTimeout(setSlide, 100);
 
     });
