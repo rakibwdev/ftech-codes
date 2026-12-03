@@ -595,7 +595,7 @@ function gbl_fd_club_page_html( $term ) {
 		),
 		'juniors' => array(
 			'title' => 'Juniors',
-			'lead'  => 'Junior teams and pictorial history.',
+			'lead'  => 'Junior Gippsland and State representative teams pictorial history.',
 			'add'   => gbl_fd_pc_add_link( 'item', $term, 'juniors', 'Add junior history' ),
 			'groups' => array(
 				array( 'label' => 'Junior players and teams', 'cards' => gbl_fd_pc_cards( gbl_fd_club_entries( $id, 'junior' ), 'entry', 'juniors', $name, 'Junior' ) ),

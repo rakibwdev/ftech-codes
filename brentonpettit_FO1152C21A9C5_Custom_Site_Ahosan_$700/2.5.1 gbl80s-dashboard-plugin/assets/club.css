@@ -22,6 +22,16 @@
 	line-height: 1.55;
 }
 
+[type="button"],
+[type="submit"],
+button {
+	background-color: transparent !important;
+	border-color: transparent !important;
+	color: inherit !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+}
+
 .gbl-cp a {
 	color: inherit;
 }
@@ -340,6 +350,8 @@
 	border-top: 3px solid #ad572d;
 	padding-top: 10px;
 	min-width: 0;
+	display: flex;
+	flex-direction: column;
 }
 
 .gbl-pc[hidden] {
