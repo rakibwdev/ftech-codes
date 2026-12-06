@@ -1785,3 +1785,40 @@ fieldset.gbl-ed__f legend {
 		grid-template-columns: 1fr;
 	}
 }
+
+/* --------------------------------------------------------- All Star (dashboard) */
+.gbl-filter {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-left: auto;
+}
+
+.gbl-filter select {
+	border: 1px solid #cfd9e8;
+	background: #fff;
+	border-radius: 6px;
+	padding: 8px 12px;
+	font: inherit;
+	font-size: 13px;
+	color: var(--ink);
+}
+
+.gbl-thumbs {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.gbl-thumb--s {
+	width: 44px;
+	height: 56px;
+	object-fit: cover;
+}
+
+button.gbl-as__tile {
+	display: flex;
+	flex-direction: column;
+	padding: 10px;
+}

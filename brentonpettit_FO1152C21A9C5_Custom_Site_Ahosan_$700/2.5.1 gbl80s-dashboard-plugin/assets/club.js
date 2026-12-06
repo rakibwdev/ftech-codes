@@ -39,10 +39,41 @@
 			if (n) { e.preventDefault(); n.focus(); n.click(); }
 		});
 	});
-	window.addEventListener('hashchange', function () { show(location.hash.replace('#', ''), true); });
+	/* ------------------------------------------------ All Star: Men / Women */
+	var asGroups = Array.prototype.slice.call(root.querySelectorAll('.gbl-as__group'));
+	var asTiles = Array.prototype.slice.call(root.querySelectorAll('[data-as-group]'));
+	function openGroup(key, scroll) {
+		asGroups.forEach(function (g) { g.hidden = g.getAttribute('data-group') !== key; });
+		asTiles.forEach(function (t) {
+			var on = t.getAttribute('data-as-group') === key;
+			t.classList.toggle('is-active', on);
+			t.setAttribute('aria-pressed', on ? 'true' : 'false');
+		});
+		if (scroll && key) {
+			var g = root.querySelector('.gbl-as__group[data-group="' + key + '"]');
+			if (g && g.scrollIntoView) { g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+		}
+	}
+	asGroups.forEach(function (g) { g.hidden = true; });   // without JavaScript both groups stay visible
+	asTiles.forEach(function (t) {
+		t.addEventListener('click', function () {
+			var key = t.getAttribute('data-as-group');
+			var already = t.classList.contains('is-active');
+			openGroup(already ? '' : key, !already);
+			if (window.history && history.replaceState) { history.replaceState(null, '', already ? '#allstar' : '#allstar-' + key); }
+		});
+	});
+
+	function route(scroll) {
+		var h = location.hash.replace('#', '');
+		var m = h.match(/^allstar-(men|women)$/);
+		if (m) { show('allstar', false); openGroup(m[1], scroll); return; }
+		show(h, scroll);
+	}
+	window.addEventListener('hashchange', function () { route(true); });
 	var start = location.hash.replace('#', '');
-	show(start, false);
-	if (ids.indexOf(start) >= 0) { setTimeout(function () { show(start, true); }, 60); }
+	route(false);
+	if (ids.indexOf(start) >= 0 || /^allstar-(men|women)$/.test(start)) { setTimeout(function () { route(true); }, 60); }
 
 	/* ----------------------------------------------- filter + show more */
 	function setupPanel(panel) {
@@ -104,7 +135,8 @@
 
 	function open(btn) {
 		var panel = btn.closest('.gbl-cp__panel');
-		list = Array.prototype.slice.call(panel.querySelectorAll('.gbl-pc:not([hidden]) [data-gbl-lb]'));
+		var scope = btn.closest('.gbl-as__group') || panel;   // All Star: previous / next stays inside the opened group
+		list = Array.prototype.slice.call(scope.querySelectorAll('.gbl-pc:not([hidden]) [data-gbl-lb], .gbl-as__cert[data-gbl-lb]'));
 		current = list.indexOf(btn);
 		fill();
 		lastFocus = btn;

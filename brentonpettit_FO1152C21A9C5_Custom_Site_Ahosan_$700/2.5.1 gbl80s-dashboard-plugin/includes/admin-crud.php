@@ -67,6 +67,20 @@ function gbl_fd_editor_types() {
 			),
 			'gallery'   => 'gbl_nom_more_images',
 		),
+		'allstar'    => array(
+			'post_type'     => 'gbl_allstar',
+			'label'         => 'All Star edition',
+			'title_label'   => 'Edition name',
+			'content_label' => 'Notes (optional)',
+			'no_featured'   => true,
+			'gallery'       => 'gbl_as_certificates',
+			'gallery_label' => 'Certificate images (you can select several)',
+			'fields'        => array(
+				array( 'k' => 'club', 'kind' => 'tax', 'tax' => 'gbl_club', 'meta' => '', 'label' => 'Club', 'req' => true ),
+				array( 'k' => 'group', 'kind' => 'select', 'meta' => 'gbl_as_group', 'label' => 'Group', 'choices' => array( 'men' => 'Men', 'women' => 'Women' ) ),
+				array( 'k' => 'edition', 'kind' => 'text', 'meta' => 'gbl_as_edition', 'label' => 'Edition or year (for example 1985)' ),
+			),
+		),
 		'news'       => array(
 			'post_type' => 'post',
 			'label'     => 'news post',
@@ -163,17 +177,19 @@ function gbl_fd_ed_field( $f, $post ) {
 function gbl_fd_ed_media( $def, $post ) {
 	$pid = $post ? $post->ID : 0;
 	$out = '<div class="gbl-ed__media"><h3>Images and files</h3>';
-	$thumb = $pid ? get_the_post_thumbnail_url( $pid, 'thumbnail' ) : '';
-	$out .= '<div class="gbl-ed__m"><b>Main image</b>';
-	if ( $thumb ) {
-		$out .= '<div class="gbl-ed__cur"><img src="' . esc_url( $thumb ) . '" alt=""><label><input type="checkbox" name="remove_featured" value="1"> Remove</label></div>';
+	if ( empty( $def['no_featured'] ) ) {
+		$thumb = $pid ? get_the_post_thumbnail_url( $pid, 'thumbnail' ) : '';
+		$out .= '<div class="gbl-ed__m"><b>Main image</b>';
+		if ( $thumb ) {
+			$out .= '<div class="gbl-ed__cur"><img src="' . esc_url( $thumb ) . '" alt=""><label><input type="checkbox" name="remove_featured" value="1"> Remove</label></div>';
+		}
+		$out .= '<input type="file" name="featured_file" accept="image/jpeg,image/png,image/webp,image/gif"></div>';
 	}
-	$out .= '<input type="file" name="featured_file" accept="image/jpeg,image/png,image/webp,image/gif"></div>';
 
 	if ( ! empty( $def['gallery'] ) ) {
 		$g   = $pid ? get_post_meta( $pid, $def['gallery'], true ) : array();
 		$g   = is_array( $g ) ? $g : array();
-		$out .= '<div class="gbl-ed__m"><b>More images</b>';
+		$out .= '<div class="gbl-ed__m"><b>' . esc_html( ! empty( $def['gallery_label'] ) ? $def['gallery_label'] : 'More images' ) . '</b>';
 		if ( $g ) {
 			$out .= '<div class="gbl-ed__cur gbl-ed__cur--multi">';
 			foreach ( $g as $att ) {
@@ -208,8 +224,8 @@ function gbl_fd_editor_html( $type, $post ) {
 	echo '<div class="gbl-d__h"><div><h2>' . esc_html( ( $pid ? 'Edit ' : 'Add ' ) . $def['label'] ) . '</h2></div><button type="button" class="gbl-iconbtn" data-gbl-close aria-label="Close">' . gbl_fd_icon( 'x', 22 ) . '</button></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	echo '<input type="hidden" name="type" value="' . esc_attr( $type ) . '"><input type="hidden" name="id" value="' . (int) $pid . '">';
 	echo '<div class="gbl-ed__grid">';
-	echo '<label class="gbl-ed__f gbl-ed__wide">Title <i>*</i><input type="text" name="post_title" value="' . esc_attr( $post ? $post->post_title : '' ) . '" required></label>';
-	echo '<label class="gbl-ed__f gbl-ed__wide">Caption / story<textarea name="post_content" rows="6">' . esc_textarea( $post ? $post->post_content : '' ) . '</textarea></label>';
+	echo '<label class="gbl-ed__f gbl-ed__wide">' . esc_html( ! empty( $def['title_label'] ) ? $def['title_label'] : 'Title' ) . ' <i>*</i><input type="text" name="post_title" value="' . esc_attr( $post ? $post->post_title : '' ) . '" required></label>';
+	echo '<label class="gbl-ed__f gbl-ed__wide">' . esc_html( ! empty( $def['content_label'] ) ? $def['content_label'] : 'Caption / story' ) . '<textarea name="post_content" rows="6">' . esc_textarea( $post ? $post->post_content : '' ) . '</textarea></label>';
 	foreach ( $def['fields'] as $f ) {
 		echo gbl_fd_ed_field( $f, $post ); // phpcs:ignore WordPress.Security.EscapeOutput
 	}
@@ -411,7 +427,7 @@ add_action( 'wp_ajax_gbl_fd_editor_delete', function () {
 	check_ajax_referer( 'gbl_fd', 'nonce' );
 	gbl_fd_admin_only();
 	$post = get_post( absint( gbl_fd_post_input( 'id', 0 ) ) );
-	$ok   = array( 'gbl_item', 'gbl_entry', 'gbl_nomination', 'gbl_report', 'post' );
+	$ok   = array( 'gbl_item', 'gbl_entry', 'gbl_nomination', 'gbl_report', 'gbl_allstar', 'post' );
 	if ( ! $post || ! in_array( $post->post_type, $ok, true ) ) {
 		gbl_fd_fail( 'Item not found.', 404 );
 	}

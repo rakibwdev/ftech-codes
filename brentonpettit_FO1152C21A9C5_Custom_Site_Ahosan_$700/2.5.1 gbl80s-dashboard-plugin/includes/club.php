@@ -622,6 +622,11 @@ function gbl_fd_club_page_html( $term ) {
 		$panels .= gbl_fd_pc_panel( $key, $s['title'], $s['lead'], $s['groups'], $s['add'], isset( $s['intro'] ) ? $s['intro'] : '' );
 	}
 
+	// All Star: Men / Women groups with certificate images (after Club History).
+	$as      = gbl_fd_as_panel( $term, $name );
+	$tabs   .= '<a role="tab" id="tab-allstar" href="#allstar" data-tab="allstar" aria-controls="allstar">All Star <span>' . (int) $as['count'] . '</span></a>';
+	$panels .= $as['html'];
+
 	$notice = '';
 	if ( is_user_logged_in() && ( gbl_fd_is_global() || ( gbl_fd_can( 'gbl_review_club' ) && gbl_fd_scope() === $id ) ) ) {
 		$n = gbl_fd_club_pending_count( $id );

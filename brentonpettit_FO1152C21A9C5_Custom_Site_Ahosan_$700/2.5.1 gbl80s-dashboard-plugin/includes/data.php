@@ -196,7 +196,7 @@ function gbl_fd_log( $entry ) {
 
 add_action( 'transition_post_status', 'gbl_fd_on_transition', 10, 3 );
 function gbl_fd_on_transition( $new, $old, $post ) {
-	$types = array( 'gbl_item', 'gbl_entry', 'gbl_nomination', 'gbl_report' );
+	$types = array( 'gbl_item', 'gbl_entry', 'gbl_nomination', 'gbl_report', 'gbl_allstar' );
 	if ( ! in_array( $post->post_type, $types, true ) || $new === $old ) {
 		return;
 	}

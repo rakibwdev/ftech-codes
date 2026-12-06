@@ -22,6 +22,7 @@ function gbl_fd_nav() {
 		'clubs'       => array( 'Clubs', 'users', true ),
 		'entries'     => array( 'Entries', 'trophy', true ),
 		'nominations' => array( 'Nominations', 'star', $global ),
+		'allstar'     => array( 'All Star', 'award', gbl_fd_is_admin() ),
 		'reports'     => array( 'Reports', 'alert', $global ),
 		'news'        => array( 'News & Reunions', 'news', $global ),
 		'users'       => array( 'Users', 'user', gbl_fd_can( 'gbl_manage_users' ) ),

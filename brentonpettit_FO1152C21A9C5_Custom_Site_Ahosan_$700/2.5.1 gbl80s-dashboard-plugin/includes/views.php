@@ -207,7 +207,7 @@ function gbl_fd_chart_svg( $s ) {
 function gbl_fd_activity_row( $e ) {
 	$pt   = $e['pt'];
 	$act  = $e['act'];
-	$noun = array( 'gbl_item' => 'Archive item', 'gbl_entry' => 'Entry', 'gbl_nomination' => 'Nomination', 'gbl_report' => 'Report' );
+	$noun = array( 'gbl_item' => 'Archive item', 'gbl_entry' => 'Entry', 'gbl_nomination' => 'Nomination', 'gbl_report' => 'Report', 'gbl_allstar' => 'All Star edition' );
 	$map  = array(
 		'submitted'   => array( 'submitted', 'file', 'blue' ),
 		'approved'    => array( 'approved', 'check', 'green' ),
@@ -245,7 +245,7 @@ function gbl_fd_view_dashboard() {
 
 	gbl_fd_page_head( 'Dashboard', 'Welcome back, ' . $user->display_name, '<span class="gbl-date">' . gbl_fd_icon( 'calendar', 18 ) . ' ' . esc_html( wp_date( 'D, j M Y' ) ) . '</span>' );
 	if ( gbl_fd_is_admin() ) {
-		echo '<div class="gbl-quick"><span>Quick actions</span>' . gbl_fd_admin_add_button( 'item', 'Archive item' ) . gbl_fd_admin_add_button( 'entry', 'Player or team' ) . gbl_fd_admin_add_button( 'nomination', 'Nomination' ) . gbl_fd_admin_add_button( 'news', 'News post' ) . '<a class="gbl-btn gbl-btn--ghost" href="' . esc_url( gbl_fd_view_url( 'usernew' ) ) . '">' . gbl_fd_icon( 'plus', 18 ) . 'User</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<div class="gbl-quick"><span>Quick actions</span>' . gbl_fd_admin_add_button( 'item', 'Archive item' ) . gbl_fd_admin_add_button( 'entry', 'Player or team' ) . gbl_fd_admin_add_button( 'nomination', 'Nomination' ) . gbl_fd_admin_add_button( 'allstar', 'All Star edition' ) . gbl_fd_admin_add_button( 'news', 'News post' ) . '<a class="gbl-btn gbl-btn--ghost" href="' . esc_url( gbl_fd_view_url( 'usernew' ) ) . '">' . gbl_fd_icon( 'plus', 18 ) . 'User</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	echo '<div class="gbl-grid">';
 

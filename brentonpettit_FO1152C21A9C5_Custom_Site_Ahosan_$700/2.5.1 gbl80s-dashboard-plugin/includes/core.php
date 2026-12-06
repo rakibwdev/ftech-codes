@@ -139,7 +139,7 @@ function gbl_fd_division( $slug ) {
 }
 
 function gbl_fd_set_field( $name, $value, $post_id ) {
-	if ( function_exists( 'update_field' ) ) {
+	if ( function_exists( 'update_field' ) && function_exists( 'acf_get_field' ) && acf_get_field( $name ) ) {
 		update_field( $name, $value, $post_id );
 	} else {
 		update_post_meta( $post_id, $name, $value );
@@ -173,6 +173,7 @@ function gbl_fd_icon( $name, $size = 20 ) {
 		'plus'     => '<path d="M12 5v14M5 12h14"/>',
 		'x'        => '<path d="M6 6l12 12M18 6L6 18"/>',
 		'menu'     => '<path d="M4 6h16M4 12h16M4 18h16"/>',
+		'award'    => '<circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/>',
 		'external' => '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',
 	);
 	$inner = isset( $p[ $name ] ) ? $p[ $name ] : '';
