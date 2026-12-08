@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GBL 80s Front-end Dashboard
  * Description: Role-based front-end dashboard ([gbl_dashboard]) for the GBL 80s Story site. Club members submit, club contributors approve for their own club, the GBL 80s Team and administrators see everything. Works with SCF/ACF, Members, Frontend Admin and Elementor Pro.
- * Version: 2.6.0
+ * Version: 2.6.1
  * Author: Rakib-Forazi-Tech
  * Requires PHP: 7.4
  * Text Domain: gbl80s
@@ -20,7 +20,7 @@ if ( function_exists( 'gbl80s_add_role' ) ) {
 	return;
 }
 
-define( 'GBL_FD_VERSION', '2.6.0' );
+define( 'GBL_FD_VERSION', '2.6.1' );
 define( 'GBL_FD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GBL_FD_URL', plugin_dir_url( __FILE__ ) );
 

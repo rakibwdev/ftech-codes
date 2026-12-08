@@ -245,7 +245,7 @@ function gbl_fd_view_dashboard() {
 
 	gbl_fd_page_head( 'Dashboard', 'Welcome back, ' . $user->display_name, '<span class="gbl-date">' . gbl_fd_icon( 'calendar', 18 ) . ' ' . esc_html( wp_date( 'D, j M Y' ) ) . '</span>' );
 	if ( gbl_fd_is_admin() ) {
-		echo '<div class="gbl-quick"><span>Quick actions</span>' . gbl_fd_admin_add_button( 'item', 'Archive item' ) . gbl_fd_admin_add_button( 'entry', 'Player or team' ) . gbl_fd_admin_add_button( 'nomination', 'Nomination' ) . gbl_fd_admin_add_button( 'allstar', 'All Star edition' ) . gbl_fd_admin_add_button( 'news', 'News post' ) . '<a class="gbl-btn gbl-btn--ghost" href="' . esc_url( gbl_fd_view_url( 'usernew' ) ) . '">' . gbl_fd_icon( 'plus', 18 ) . 'User</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<div class="gbl-quick"><span>Quick actions</span>' . gbl_fd_admin_add_button( 'item', 'Archive item' ) . gbl_fd_admin_add_button( 'entry', 'Player or team' ) . gbl_fd_admin_add_button( 'nomination', 'Nomination' ) . gbl_fd_admin_add_button( 'allstar', 'All Star addition' ) . gbl_fd_admin_add_button( 'news', 'News post' ) . '<a class="gbl-btn gbl-btn--ghost" href="' . esc_url( gbl_fd_view_url( 'usernew' ) ) . '">' . gbl_fd_icon( 'plus', 18 ) . 'User</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	echo '<div class="gbl-grid">';
 
