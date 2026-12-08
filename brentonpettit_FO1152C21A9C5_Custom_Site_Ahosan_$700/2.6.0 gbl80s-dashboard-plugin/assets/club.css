@@ -511,9 +511,9 @@ button {
 .gbl-lb__imgs img {
 	width: 100%;
 	height: auto;
-	max-height: 70vh;
+	/* max-height: 70vh; */
 	object-fit: contain;
-	background: #0b1420;
+	/* background: #0b1420; */
 	display: block;
 }
 
@@ -745,6 +745,7 @@ button {
 	color: var(--paper);
 	border: 2px solid var(--navy);
 	transition: transform .15s, box-shadow .15s, border-color .15s;
+	box-shadow: 0 0 0 3px rgb(230 203 184 / 32%) !important;
 }
 
 .gbl-as__tile:hover {

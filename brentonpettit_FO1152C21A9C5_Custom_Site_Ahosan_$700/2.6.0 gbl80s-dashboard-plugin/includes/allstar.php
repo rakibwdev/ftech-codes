@@ -182,7 +182,7 @@ function gbl_fd_view_allstar() {
 	}
 	$query = new WP_Query( $args );
 
-	gbl_fd_page_head( 'All Star', 'Certificates shown in the All Star tab of each club page. Add an edition for a club, choose Men or Women, then upload its certificate images.', gbl_fd_admin_add_button( 'allstar', 'Add edition' ) );
+	gbl_fd_page_head( 'All Star', 'Certificates shown in the All Star tab of each club page. Add an edition for a club, choose Men or Women, then upload its certificate images.', gbl_fd_admin_add_button( 'allstar', 'Add addition' ) );
 	echo '<section class="gbl-card"><div class="gbl-toolbar">';
 	gbl_fd_status_tabs( 'allstar', $status, array_filter( array( 'club' => $club, 'group' => $group ) ) );
 	echo '<form class="gbl-filter" method="get" action="' . esc_url( gbl_fd_dashboard_url() ) . '"><input type="hidden" name="gbl_view" value="allstar"><input type="hidden" name="status" value="' . esc_attr( $status ) . '">';
@@ -200,7 +200,7 @@ function gbl_fd_view_allstar() {
 	echo '</select></form></div>';
 
 	if ( ! $query->posts ) {
-		echo '<p class="gbl-empty">No All Star editions here yet. Press <b>Add edition</b> to create the first one.</p>';
+		echo '<p class="gbl-empty">No All Star editions here yet. Press <b>Add addition</b> to create the first one.</p>';
 	} else {
 		echo '<div class="gbl-tablewrap"><table class="gbl-table"><thead><tr><th>Edition</th><th>Club</th><th>Group</th><th>Edition / year</th><th>Certificates</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
 		foreach ( $query->posts as $p ) {
