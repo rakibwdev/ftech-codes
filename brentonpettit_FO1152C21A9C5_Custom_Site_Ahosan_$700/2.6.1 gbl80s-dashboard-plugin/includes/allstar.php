@@ -17,7 +17,7 @@ function gbl_fd_as_groups() {
 
 add_action( 'init', function () {
 	register_post_type( 'gbl_allstar', array(
-		'labels'       => array( 'name' => 'All Star editions', 'singular_name' => 'All Star edition', 'menu_name' => 'All Star' ),
+		'labels'       => array( 'name' => 'All Star Additions', 'singular_name' => 'All Star Addition', 'menu_name' => 'All Star' ),
 		'public'       => false,
 		'show_ui'      => true,
 		'show_in_menu' => true,
@@ -107,7 +107,7 @@ function gbl_fd_as_panel( $term, $club_name ) {
 	}
 	$manage = '';
 	if ( function_exists( 'gbl_fd_is_admin' ) && gbl_fd_is_admin() ) {
-		$manage = '<a class="gbl-b" href="' . esc_url( gbl_fd_view_url( 'allstar', array( 'club' => (int) $term->term_id ) ) ) . '">Manage All Star editions</a>';
+		$manage = '<a class="gbl-b" href="' . esc_url( gbl_fd_view_url( 'allstar', array( 'club' => (int) $term->term_id ) ) ) . '">Manage All Star Additions</a>';
 	}
 	$out  = '<section class="gbl-cp__panel" id="allstar" role="tabpanel" aria-labelledby="tab-allstar" data-panel="allstar"><div class="gbl-wrap">';
 	$out .= '<div class="gbl-cp__ph"><div><h2>All Star</h2><p>Choose Men or Women to see the All Star certificates.</p></div><div class="gbl-cp__add">' . $manage . '</div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -157,7 +157,7 @@ function gbl_fd_as_panel( $term, $club_name ) {
 /* ------------------------------------------------------ dashboard: All Star */
 function gbl_fd_view_allstar() {
 	if ( ! gbl_fd_is_admin() ) {
-		echo '<p class="gbl-empty">Only administrators can manage All Star editions.</p>';
+		echo '<p class="gbl-empty">Only administrators can manage All Star Additions.</p>';
 		return;
 	}
 	$status = gbl_fd_current_status();

@@ -85,6 +85,7 @@ function gbl_fd_editor_types() {
 			'post_type' => 'post',
 			'label'     => 'news post',
 			'fields'    => array(
+				array( 'k' => 'link', 'kind' => 'url', 'meta' => 'form_link', 'label' => 'Link (for example a Jotform or sign-up form URL)', 'wide' => true ),
 				array( 'k' => 'cats', 'kind' => 'taxmulti', 'tax' => 'category', 'meta' => '', 'label' => 'Categories', 'wide' => true ),
 			),
 		),
@@ -134,6 +135,9 @@ function gbl_fd_ed_field( $f, $post ) {
 		case 'text':
 			$v = $pid ? gbl_fd_meta( $pid, $f['meta'] ) : '';
 			return '<label class="gbl-ed__f' . $wide . '">' . $label . '<input type="text" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '"></label>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		case 'url':
+			$v = $pid ? gbl_fd_meta( $pid, $f['meta'] ) : '';
+			return '<label class="gbl-ed__f' . $wide . '">' . $label . '<input type="url" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '" placeholder="https://"></label>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		case 'textarea':
 			$v = $pid ? gbl_fd_meta( $pid, $f['meta'] ) : '';
 			return '<label class="gbl-ed__f' . $wide . '">' . $label . '<textarea name="' . esc_attr( $name ) . '" rows="3">' . esc_textarea( $v ) . '</textarea></label>'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -356,6 +360,9 @@ add_action( 'wp_ajax_gbl_fd_editor_save', function () {
 			case 'text':
 				gbl_fd_set_field( $f['meta'], sanitize_text_field( gbl_fd_post_input( $key ) ), $id );
 				break;
+			case 'url':
+				gbl_fd_set_field( $f['meta'], esc_url_raw( trim( gbl_fd_post_input( $key ) ) ), $id );
+				break;
 			case 'textarea':
 				gbl_fd_set_field( $f['meta'], sanitize_textarea_field( gbl_fd_post_input( $key ) ), $id );
 				break;
@@ -559,11 +566,10 @@ function gbl_fd_view_news() {
 	$posts  = get_posts( array(
 		'post_type'      => 'post',
 		'post_status'    => ( 'all' === $status ) ? array( 'publish', 'draft', 'pending' ) : $status,
-		'posts_per_page' => 40,
-		'category_name'  => 'reunion,announcement',
+		'posts_per_page' => 100,
 	) );
 	$add = gbl_fd_is_admin() ? gbl_fd_admin_add_button( 'news', 'Add post' ) : '<a class="gbl-btn" href="' . esc_url( admin_url( 'post-new.php' ) ) . '">' . gbl_fd_icon( 'plus', 18 ) . 'Add post</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
-	gbl_fd_page_head( 'News & Reunions', 'Posts in the Reunion and Announcement categories.', $add );
+	gbl_fd_page_head( 'News & Reunions', 'All posts on the site, in every category.', $add );
 	echo '<section class="gbl-card"><div class="gbl-toolbar">';
 	gbl_fd_status_tabs( 'news', $status );
 	echo '</div>';
@@ -571,8 +577,9 @@ function gbl_fd_view_news() {
 		echo '<p class="gbl-empty">No posts here.</p></section>';
 		return;
 	}
-	echo '<div class="gbl-tablewrap"><table class="gbl-table"><thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+	echo '<div class="gbl-tablewrap"><table class="gbl-table"><thead><tr><th>Title</th><th>Category</th><th>Link</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
 	foreach ( $posts as $p ) {
+		$lnk  = gbl_fd_meta( $p->ID, 'form_link' );
 		$cats = wp_list_pluck( (array) get_the_category( $p->ID ), 'name' );
 		$edit = gbl_fd_is_admin() ? '' : '<a class="gbl-btn gbl-btn--sm" href="' . esc_url( get_edit_post_link( $p->ID, 'raw' ) ) . '">Edit</a>';
 		echo '<tr><td><div class="gbl-item">' . gbl_fd_thumb( $p ) . '<div><b>' . esc_html( get_the_title( $p ) ) . '</b></div></div></td><td>' . esc_html( implode( ', ', $cats ) ) . '</td><td>' . esc_html( get_the_date( 'j M Y', $p ) ) . '</td><td>' . gbl_fd_badge( $p ) . '</td><td class="gbl-actions">' . $edit . ( gbl_fd_is_admin() ? gbl_fd_row_menu( $p ) : '' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
