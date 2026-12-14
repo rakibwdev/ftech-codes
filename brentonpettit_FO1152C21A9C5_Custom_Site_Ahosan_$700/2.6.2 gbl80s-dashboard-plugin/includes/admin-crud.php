@@ -86,6 +86,7 @@ function gbl_fd_editor_types() {
 			'label'     => 'news post',
 			'fields'    => array(
 				array( 'k' => 'link', 'kind' => 'url', 'meta' => 'form_link', 'label' => 'Link (for example a Jotform or sign-up form URL)', 'wide' => true ),
+				array( 'k' => 'excerpt', 'kind' => 'excerpt', 'meta' => '', 'label' => 'Excerpt (short summary)', 'wide' => true ),
 				array( 'k' => 'cats', 'kind' => 'taxmulti', 'tax' => 'category', 'meta' => '', 'label' => 'Categories', 'wide' => true ),
 			),
 		),
@@ -135,6 +136,9 @@ function gbl_fd_ed_field( $f, $post ) {
 		case 'text':
 			$v = $pid ? gbl_fd_meta( $pid, $f['meta'] ) : '';
 			return '<label class="gbl-ed__f' . $wide . '">' . $label . '<input type="text" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '"></label>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		case 'excerpt':
+			$v = $post ? $post->post_excerpt : '';
+			return '<label class="gbl-ed__f gbl-ed__wide">' . $label . '<textarea name="' . esc_attr( $name ) . '" rows="3">' . esc_textarea( $v ) . '</textarea></label>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		case 'url':
 			$v = $pid ? gbl_fd_meta( $pid, $f['meta'] ) : '';
 			return '<label class="gbl-ed__f' . $wide . '">' . $label . '<input type="url" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '" placeholder="https://"></label>'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -359,6 +363,9 @@ add_action( 'wp_ajax_gbl_fd_editor_save', function () {
 		switch ( $f['kind'] ) {
 			case 'text':
 				gbl_fd_set_field( $f['meta'], sanitize_text_field( gbl_fd_post_input( $key ) ), $id );
+				break;
+			case 'excerpt':
+				wp_update_post( array( 'ID' => $id, 'post_excerpt' => sanitize_textarea_field( gbl_fd_post_input( $key ) ) ) );
 				break;
 			case 'url':
 				gbl_fd_set_field( $f['meta'], esc_url_raw( trim( gbl_fd_post_input( $key ) ) ), $id );
