@@ -1,3 +1,4 @@
 ## Overview
 
-This repository contains project development resources and code.
+This repository contains project development resources, animation, plugin and code.
+
