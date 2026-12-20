@@ -574,7 +574,8 @@ function gbl_fd_club_page_html( $term ) {
 		'players' => array(
 			'title' => 'Players & Teams',
 			'lead'  => 'Squads, players and team photographs.',
-			'add'   => gbl_fd_pc_add_link( 'entry', $term, '', 'Add a player or team' ) . ' ' . gbl_fd_pc_add_link( 'item', $term, 'players', 'Add a team photo' ),
+			// 'add'   => gbl_fd_pc_add_link( 'entry', $term, '', 'Add a player or team' ) . ' ' . gbl_fd_pc_add_link( 'item', $term, 'players', 'Add a team photo' ),
+			'add'   => '',
 			'groups' => array(
 				array( 'label' => 'Teams', 'cards' => gbl_fd_pc_cards( gbl_fd_club_entries( $id, 'team' ), 'entry', 'players', $name, 'Team' ) ),
 				array( 'label' => 'Players', 'cards' => gbl_fd_pc_cards( gbl_fd_club_entries( $id, 'player' ), 'entry', 'players', $name, 'Player' ) ),

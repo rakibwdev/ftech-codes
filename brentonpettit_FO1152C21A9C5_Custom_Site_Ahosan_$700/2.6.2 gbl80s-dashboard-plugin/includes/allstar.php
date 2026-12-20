@@ -124,7 +124,7 @@ function gbl_fd_as_panel( $term, $club_name ) {
 
 	foreach ( $groups as $key => $g ) {
 		$out .= '<div class="gbl-as__group" id="allstar-' . esc_attr( $key ) . '" data-group="' . esc_attr( $key ) . '" role="region" aria-label="' . esc_attr( $g['label'] . ' All Star certificates' ) . '">';
-		$out .= '<h3 class="gbl-as__title">' . esc_html( $g['label'] ) . ' All Star certificates</h3>';
+		$out .= '<h3 class="gbl-as__title">' . esc_html( $g['label'] ) . ' All Star Team and certificates</h3>';
 		$shown = 0;
 		foreach ( $g['editions'] as $p ) {
 			$ids = gbl_fd_as_cert_ids( $p->ID );
