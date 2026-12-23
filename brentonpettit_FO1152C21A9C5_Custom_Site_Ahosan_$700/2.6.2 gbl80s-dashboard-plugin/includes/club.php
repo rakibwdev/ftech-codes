@@ -604,8 +604,8 @@ function gbl_fd_club_page_html( $term ) {
 			),
 		),
 		'history' => array(
-			'title'  => 'Club History',
-			'lead'   => 'From the early beginnings through the decades.',
+			'title'  => 'Club History (Pre 1977)',
+			'lead'   => "1977 to 1993 is defined as the 'GBL 80s decade'. All early club history from its origins to milestone events, matches and related club information is filed here.",
 			'intro'  => $history_intro,
 			'add'    => gbl_fd_pc_add_link( 'item', $term, 'history', 'Add club history' ),
 			'groups' => gbl_fd_history_groups( gbl_fd_club_items( $id, array( 'history' ), 200 ), $name ),
